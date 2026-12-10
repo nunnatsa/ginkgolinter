@@ -128,13 +128,13 @@ var _ = Describe("remove comparison", func() {
 			Expect(len(s) != 5).Should(BeTrue())     // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\(s\)\.ShouldNot\(HaveLen\(5\)\). instead`
 			Expect(len(s) != 5).ShouldNot(BeFalse()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\(s\)\.ShouldNot\(HaveLen\(5\)\). instead`
 			Expect(len(s) != 0).ShouldNot(BeFalse()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\(s\)\.ShouldNot\(BeEmpty\(\)\). instead`
-			Expect(len(s) < 5).Should(BeTrue())      // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.Should\(BeNumerically\("<", 5\)\). instead`
-			Expect(len(s) < 5).Should(Equal(true))   // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.Should\(BeNumerically\("<", 5\)\). instead`
-			Expect(len(s) < 5).ShouldNot(BeFalse())  // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.Should\(BeNumerically\("<", 5\)\). instead`
-			Expect(len(s) <= 5).ShouldNot(BeFalse()) // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.Should\(BeNumerically\("<=", 5\)\). instead`
-			Expect(len(s) > 3).ShouldNot(BeFalse())  // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.Should\(BeNumerically\(">", 3\)\). instead`
-			Expect(len(s) >= 3).ShouldNot(BeFalse()) // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.Should\(BeNumerically\(">=", 3\)\). instead`
-			Expect(len(s) < 3).Should(BeFalse())     // want `ginkgo-linter: wrong comparison assertion\. Consider using .Expect\(len\(s\)\)\.ShouldNot\(BeNumerically\("<", 3\)\). instead`
+			Expect(len(s) < 5).Should(BeTrue())      // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\("<", 5\)\)\)`
+			Expect(len(s) < 5).Should(Equal(true))   // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\("<", 5\)\)\)`
+			Expect(len(s) < 5).ShouldNot(BeFalse())  // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\("<", 5\)\)\)`
+			Expect(len(s) <= 5).ShouldNot(BeFalse()) // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\("<=", 5\)\)\)`
+			Expect(len(s) > 3).ShouldNot(BeFalse())  // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\(">", 3\)\)\)`
+			Expect(len(s) >= 3).ShouldNot(BeFalse()) // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\(">=", 3\)\)\)`
+			Expect(len(s) < 3).Should(BeFalse())     // want `Expect\(s\)\.ShouldNot\(HaveLen\(BeNumerically\("<", 3\)\)\)`
 		})
 	})
 })

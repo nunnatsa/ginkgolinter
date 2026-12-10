@@ -29,12 +29,16 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Expect("abcd").ShouldNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ShouldNot\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).Should(BeNumerically(">", 1))
-			})
+			It("should replace with HaveLen", func() {
+				arr := []int{1, 2, 3, 4, 5, 6, 7, 8}
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).Should(BeNumerically(">=", 11))
+				Expect(arr).To(HaveLen(BeNumerically(">", 7)))  // want `wrong length assertion. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\(">", 7\)\)\). instead`
+				Expect(arr).To(HaveLen(BeNumerically(">=", 8))) // want `wrong length assertion. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\(">=", 8\)\)\). instead`
+				Expect(arr).To(HaveLen(BeNumerically("<", 9)))  // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\("<", 9\)\)\). instead`
+				Expect(arr).To(HaveLen(BeNumerically("<=", 9))) // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\("<=", 9\)\)\). instead`
+				Expect(len(arr)).To(And(BeNumerically(">", 7), BeNumerically("<=", 9)))
+				Expect(len(arr)).To(Or(BeNumerically("<", 9), BeNumerically(">", 10)))
+				Expect(len(arr)).To(And(BeNumerically(">", 0), BeNumerically("<", 9)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -78,12 +82,9 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Expect("abcd").Should(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.Should\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).Should(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).Should(Not(BeNumerically(">=", 11)))
+			It("should repace with HaveLen", func() {
+				Expect("abcd").ShouldNot(HaveLen(BeNumerically(">", 1)))   // want `Expect\("abcd"\)\.ShouldNot\(HaveLen\(BeNumerically\(">", 1\)\)\)`
+				Expect("abcd").ShouldNot(HaveLen(BeNumerically(">=", 11))) // want `Expect\("abcd"\)\.ShouldNot\(HaveLen\(BeNumerically\(">=", 11\)\)\)`
 			})
 
 			It("should suggest HaveLen", func() {
@@ -127,14 +128,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Expect("abcd").Should(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.Should\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ShouldNot(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ShouldNot(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Expect("abcd").ShouldNot(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ShouldNot\(HaveLen\(11\)\). instead`
 			})
@@ -174,14 +167,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest ShouldNot BeEmpty", func() {
 				Expect("abcd").ShouldNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ShouldNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ShouldNot(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ShouldNot(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -225,14 +210,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Expect("abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).To(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).To(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Expect("abcd").To(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.To\(HaveLen\(11\)\). instead`
 			})
@@ -272,14 +249,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest To BeEmpty", func() {
 				Expect("abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.To\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).To(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).To(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -323,14 +292,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Expect("abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.To\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ToNot(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ToNot(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Expect("abcd").ToNot(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ToNot\(HaveLen\(11\)\). instead`
 			})
@@ -370,14 +331,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest ToNot BeEmpty", func() {
 				Expect("abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ToNot(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).ToNot(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -421,14 +374,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Expect("abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.To\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).NotTo(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).NotTo(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Expect("abcd").NotTo(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.NotTo\(HaveLen\(11\)\). instead`
 			})
@@ -468,14 +413,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest NotTo BeEmpty", func() {
 				Expect("abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\("abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).NotTo(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Expect(len("abcd")).NotTo(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -521,14 +458,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				ExpectWithOffset(12, "abcd").ShouldNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ShouldNot\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).Should(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).Should(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				ExpectWithOffset(12, "abcd").Should(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.Should\(HaveLen\(11\)\). instead`
 			})
@@ -568,14 +497,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest Should BeEmpty", func() {
 				ExpectWithOffset(12, "abcd").Should(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.Should\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).Should(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).Should(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -619,14 +540,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				ExpectWithOffset(12, "abcd").Should(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.Should\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ShouldNot(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ShouldNot(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				ExpectWithOffset(12, "abcd").ShouldNot(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ShouldNot\(HaveLen\(11\)\). instead`
 			})
@@ -666,14 +579,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest ShouldNot BeEmpty", func() {
 				ExpectWithOffset(12, "abcd").ShouldNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ShouldNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ShouldNot(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ShouldNot(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -717,14 +622,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				ExpectWithOffset(12, "abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).To(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).To(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				ExpectWithOffset(12, "abcd").To(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.To\(HaveLen\(11\)\). instead`
 			})
@@ -764,14 +661,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest To BeEmpty", func() {
 				ExpectWithOffset(12, "abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.To\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).To(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).To(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -815,14 +704,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				ExpectWithOffset(12, "abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.To\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ToNot(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ToNot(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				ExpectWithOffset(12, "abcd").ToNot(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ToNot\(HaveLen\(11\)\). instead`
 			})
@@ -862,14 +743,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest ToNot BeEmpty", func() {
 				ExpectWithOffset(12, "abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ToNot(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).ToNot(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -913,14 +786,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				ExpectWithOffset(12, "abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.To\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).NotTo(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).NotTo(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				ExpectWithOffset(12, "abcd").NotTo(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.NotTo\(HaveLen\(11\)\). instead`
 			})
@@ -960,14 +825,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest NotTo BeEmpty", func() {
 				ExpectWithOffset(12, "abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .ExpectWithOffset\(12, "abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).NotTo(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				ExpectWithOffset(12, len("abcd")).NotTo(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -1013,14 +870,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Ω("abcd").ShouldNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ShouldNot\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).Should(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).Should(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Ω("abcd").Should(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.Should\(HaveLen\(11\)\). instead`
 			})
@@ -1060,14 +909,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest Should BeEmpty", func() {
 				Ω("abcd").Should(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.Should\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).Should(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).Should(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -1111,14 +952,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Ω("abcd").Should(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.Should\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ShouldNot(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ShouldNot(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Ω("abcd").ShouldNot(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ShouldNot\(HaveLen\(11\)\). instead`
 			})
@@ -1158,14 +991,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest ShouldNot BeEmpty", func() {
 				Ω("abcd").ShouldNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ShouldNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ShouldNot(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ShouldNot(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -1209,14 +1034,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Ω("abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).To(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).To(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Ω("abcd").To(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.To\(HaveLen\(11\)\). instead`
 			})
@@ -1256,14 +1073,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest To BeEmpty", func() {
 				Ω("abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.To\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).To(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).To(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -1307,14 +1116,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Ω("abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.To\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ToNot(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ToNot(BeNumerically(">=", 11))
-			})
-
 			It("should suggest HaveLen", func() {
 				Ω("abcd").ToNot(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ToNot\(HaveLen\(11\)\). instead`
 			})
@@ -1354,14 +1155,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest ToNot BeEmpty", func() {
 				Ω("abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ToNot(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).ToNot(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {
@@ -1405,18 +1198,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 				Ω("abcd").To(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.To\(BeEmpty\(\)\). instead`
 			})
 
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).NotTo(BeNumerically(">", 1))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).NotTo(BeNumerically(">=", 11))
-			})
-
-			It("should suggest HaveLen", func() {
-				Ω("abcd").NotTo(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.NotTo\(HaveLen\(11\)\). instead`
-			})
-
 			It("should suggest Should HaveLen", func() {
 				Ω("abcd").To(HaveLen(11)) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.To\(HaveLen\(11\)\). instead`
 			})
@@ -1452,14 +1233,6 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 
 			It("should suggest NotTo BeEmpty", func() {
 				Ω("abcd").ToNot(BeEmpty()) // want `ginkgo-linter: wrong length assertion\. Consider using .Ω\("abcd"\)\.ToNot\(BeEmpty\(\)\). instead`
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).NotTo(Not(BeNumerically(">", 1)))
-			})
-
-			It("should ignore other lengths", func() {
-				Ω(len("abcd")).NotTo(Not(BeNumerically(">=", 11)))
 			})
 
 			It("should suggest HaveLen", func() {

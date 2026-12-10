@@ -7,8 +7,6 @@ import (
 	"go/ast"
 	"os"
 	"path"
-
-	// gotypes "go/types"
 	"testing"
 
 	"golang.org/x/tools/go/analysis"
@@ -105,22 +103,22 @@ func main() {
 `,
 			expectGomega: true,
 			expectInfos: []*GomegaBasicInfo{
-				{MethodName: "Expect", RootCallType: SyncAssertionCall},
-				{MethodName: "Expect", RootCallType: SyncAssertionCall, HasErrorMethod: true},
-				{MethodName: "Expect", RootCallType: SyncAssertionCall},
-				{MethodName: "Ω", RootCallType: SyncAssertionCall},
-				{MethodName: "Eventually", RootCallType: AsyncAssertionCall},
-				{MethodName: "Consistently", RootCallType: AsyncAssertionCall},
-				{MethodName: "Consistently", RootCallType: AsyncAssertionCall},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HasErrorMethod: true, HaveLenSubMatcher: true},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Ω", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Eventually", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Consistently", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Consistently", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
 
 				nil,
 				nil,
 
-				{MethodName: "myExpect", RootCallType: SyncAssertionCall},
-				{MethodName: "myEventually", RootCallType: AsyncAssertionCall},
+				{MethodName: "myExpect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "myEventually", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
 
-				{MethodName: "Equal", RootCallType: MatcherCall},
-				{MethodName: "myEqual", RootCallType: MatcherCall},
+				{MethodName: "Equal", RootCallType: MatcherCall, HaveLenSubMatcher: true},
+				{MethodName: "myEqual", RootCallType: MatcherCall, HaveLenSubMatcher: true},
 			},
 		},
 
@@ -143,14 +141,14 @@ func main() {
 `,
 			expectGomega: true,
 			expectInfos: []*GomegaBasicInfo{
-				{MethodName: "Expect", RootCallType: SyncAssertionCall},
-				{MethodName: "Expect", RootCallType: SyncAssertionCall, HasErrorMethod: true},
-				{MethodName: "Expect", RootCallType: SyncAssertionCall},
-				{MethodName: "Ω", RootCallType: SyncAssertionCall},
-				{MethodName: "Eventually", RootCallType: AsyncAssertionCall},
-				{MethodName: "Consistently", RootCallType: AsyncAssertionCall},
-				{MethodName: "Consistently", RootCallType: AsyncAssertionCall},
-				{MethodName: "Equal", RootCallType: MatcherCall},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HasErrorMethod: true, HaveLenSubMatcher: true},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Ω", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Eventually", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Consistently", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Consistently", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Equal", RootCallType: MatcherCall, HaveLenSubMatcher: true},
 			},
 		},
 
@@ -173,14 +171,14 @@ func main() {
 `,
 			expectGomega: true,
 			expectInfos: []*GomegaBasicInfo{
-				{MethodName: "Expect", RootCallType: SyncAssertionCall},
-				{MethodName: "Expect", RootCallType: SyncAssertionCall, HasErrorMethod: true},
-				{MethodName: "Expect", RootCallType: SyncAssertionCall},
-				{MethodName: "Ω", RootCallType: SyncAssertionCall},
-				{MethodName: "Eventually", RootCallType: AsyncAssertionCall},
-				{MethodName: "Consistently", RootCallType: AsyncAssertionCall},
-				{MethodName: "Consistently", RootCallType: AsyncAssertionCall},
-				{MethodName: "Equal", RootCallType: MatcherCall},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HasErrorMethod: true, HaveLenSubMatcher: true},
+				{MethodName: "Expect", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Ω", RootCallType: SyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Eventually", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Consistently", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Consistently", RootCallType: AsyncAssertionCall, HaveLenSubMatcher: true},
+				{MethodName: "Equal", RootCallType: MatcherCall, HaveLenSubMatcher: true},
 			},
 		},
 

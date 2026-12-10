@@ -244,6 +244,22 @@ func (e *GomegaExpression) SetMatcherHaveValue() {
 	e.matcher.Clone = newMatcherExp
 }
 
+func (e *GomegaExpression) SetMatcherWrapWithHaveLen() {
+	newMatcherExp := e.handler.GetNewWrapperMatcher("HaveLen", e.matcher.Clone)
+	e.clone.Args[0] = newMatcherExp
+	e.matcher.Clone = newMatcherExp
+}
+
+func (e *GomegaExpression) SetMatcherWrapWithHaveCap() {
+	newMatcherExp := e.handler.GetNewWrapperMatcher("HaveCap", e.matcher.Clone)
+	e.clone.Args[0] = newMatcherExp
+	e.matcher.Clone = newMatcherExp
+}
+
+func (e *GomegaExpression) HaveLenAcceptsSubMatcher() bool {
+	return e.handler.HaveLenAcceptsSubMatcher()
+}
+
 func (e *GomegaExpression) SetMatcherEqual(arg ast.Expr) {
 	e.ReplaceMatcherFuncName("Equal")
 	e.ReplaceMatcherArgs([]ast.Expr{arg})
