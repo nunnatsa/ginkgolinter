@@ -62,7 +62,7 @@ func getActualArgPayload(actualExprClone *ast.CallExpr, pass *analysis.Pass, inf
 			arg = newFuncCallArgPayload(expr, argExprClone.(*ast.CallExpr))
 
 		case *ast.BinaryExpr:
-			arg = parseBinaryExpr(expr, argExprClone.(*ast.BinaryExpr), pass)
+			arg = parseBinaryExpr(expr, argExprClone.(*ast.BinaryExpr), pass, info.HaveLenSubMatcher)
 		}
 	}
 
@@ -212,7 +212,7 @@ func (ErrorMethodPayload) ArgType() ArgType {
 	return ErrorMethodArgType | ErrActualArgType | ErrorTypeArgType
 }
 
-func parseBinaryExpr(origActualExpr, argExprClone *ast.BinaryExpr, pass *analysis.Pass) ArgPayload {
+func parseBinaryExpr(origActualExpr, argExprClone *ast.BinaryExpr, pass *analysis.Pass, haveLenSubMatcher bool) ArgPayload {
 	left, right, op := origActualExpr.X, origActualExpr.Y, origActualExpr.Op
 	replace := false
 	switch realFirst := left.(type) {
@@ -257,7 +257,7 @@ func parseBinaryExpr(origActualExpr, argExprClone *ast.BinaryExpr, pass *analysi
 
 	leftVal.IsFunc()
 	if firstFunc, ok := left.(*ast.CallExpr); ok {
-		if payload, ok := newFuncComparisonPayload(firstFunc, leftClone.(*ast.CallExpr), right, rightClone, op, pass); ok {
+		if payload, ok := newFuncComparisonPayload(firstFunc, leftClone.(*ast.CallExpr), right, rightClone, op, pass, haveLenSubMatcher); ok {
 			return payload
 		}
 	}

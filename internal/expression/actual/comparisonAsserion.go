@@ -25,7 +25,7 @@ type FuncComparisonPayload struct {
 	arg     ast.Expr
 }
 
-func newFuncComparisonPayload(origLeft, leftClone *ast.CallExpr, origRight, rightClone ast.Expr, op token.Token, pass *analysis.Pass) (*FuncComparisonPayload, bool) {
+func newFuncComparisonPayload(origLeft, leftClone *ast.CallExpr, origRight, rightClone ast.Expr, op token.Token, pass *analysis.Pass, haveLenSubMatcher bool) (*FuncComparisonPayload, bool) {
 	funcName, ok := builtinFuncName(origLeft)
 	if !ok {
 		return nil, false
@@ -57,12 +57,12 @@ func newFuncComparisonPayload(origLeft, leftClone *ast.CallExpr, origRight, righ
 			}
 		}
 
-		if !argType.Is(GreaterThanZero) && op != token.EQL && op != token.NEQ {
+		if !haveLenSubMatcher && !argType.Is(GreaterThanZero) && op != token.EQL && op != token.NEQ {
 			return nil, false
 		}
 
 	case "cap":
-		if op != token.EQL && op != token.NEQ {
+		if !haveLenSubMatcher && op != token.EQL && op != token.NEQ {
 			return nil, false
 		}
 		argType |= CapComparisonActualArgType
