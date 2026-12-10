@@ -30,6 +30,10 @@ type GomegaBasicInfo struct {
 
 	// Type determines what kind of Gomega function is called.
 	RootCallType CallType
+
+	// HaveLenSubMatcher is true when the gomega version supports sub-matchers
+	// in HaveLen/HaveCap (parameter type is "any" instead of "int").
+	HaveLenSubMatcher bool
 }
 
 // CallType determines what kind of function call is described by [GomegaBasicInfo].
@@ -88,11 +92,12 @@ func GetGomegaHandler(file *ast.File, pass *analysis.Pass) *Handler {
 	}
 
 	return &Handler{
-		name:                    name,
-		pass:                    pass,
-		syncAssertionInterface:  assertionInterface,
-		asyncAssertionInterface: asyncAssertionInterface,
-		matcherInterface:        matcherInterface,
+		name:                     name,
+		pass:                     pass,
+		syncAssertionInterface:   assertionInterface,
+		asyncAssertionInterface:  asyncAssertionInterface,
+		matcherInterface:         matcherInterface,
+		haveLenAcceptsSubMatcher: checkHaveLenAcceptsSubMatcher(pass),
 	}
 }
 
@@ -143,6 +148,8 @@ type Handler struct {
 	pass *analysis.Pass
 
 	syncAssertionInterface, asyncAssertionInterface, matcherInterface *gotypes.Interface
+
+	haveLenAcceptsSubMatcher bool
 }
 
 // GetGomegaBasicInfo returns the name of the gomega function, e.g. `Expect` + some additional info.
@@ -184,9 +191,10 @@ func (g *Handler) GetGomegaBasicInfo(expr *ast.CallExpr) (info *GomegaBasicInfo)
 			// Cannot dive deeper and it returns one of the unique
 			// Gomega interfaces, so this must be our root.
 			info := &GomegaBasicInfo{
-				HasErrorMethod: hasErrorMethod,
-				RootCall:       expr,
-				RootCallType:   callType,
+				HasErrorMethod:    hasErrorMethod,
+				RootCall:          expr,
+				RootCallType:      callType,
+				HaveLenSubMatcher: g.haveLenAcceptsSubMatcher,
 			}
 			switch actualFunc := expr.Fun.(type) {
 			case *ast.Ident:
@@ -227,6 +235,27 @@ func (g *Handler) GetNewWrapperMatcher(name string, existing *ast.CallExpr) *ast
 		},
 		Args: []ast.Expr{existing},
 	}
+}
+
+func (g *Handler) HaveLenAcceptsSubMatcher() bool {
+	return g.haveLenAcceptsSubMatcher
+}
+
+func checkHaveLenAcceptsSubMatcher(pass *analysis.Pass) bool {
+	gomegaPkg := getPackage(pass.Pkg, "github.com/onsi/gomega")
+	if gomegaPkg == nil {
+		return false
+	}
+	def := gomegaPkg.Scope().Lookup("HaveLen")
+	if def == nil {
+		return false
+	}
+	f, ok := def.(*gotypes.Func)
+	if !ok {
+		return false
+	}
+	params := f.Signature().Params()
+	return params.Len() == 1 && params.At(0).Type().String() == "any"
 }
 
 func (g *Handler) implements(expr ast.Expr, i *gotypes.Interface) bool {
