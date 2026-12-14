@@ -3,10 +3,18 @@ package ginkgolinter_test
 import (
 	"testing"
 
+	"golang.org/x/tools/go/analysis"
 	"golang.org/x/tools/go/analysis/analysistest"
 
 	"github.com/nunnatsa/ginkgolinter"
 )
+
+func TestValidate(t *testing.T) {
+	err := analysis.Validate([]*analysis.Analyzer{ginkgolinter.NewAnalyzer()})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
 
 func TestAllUseCases(t *testing.T) {
 	t.Parallel()
