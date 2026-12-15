@@ -26,8 +26,9 @@ build-for-linux:
 
 build-all: build build-for-linux build-for-mac build-for-windows
 
+TESTS ?=
 test-cli:
-	RUN_CLI_TESTS=true go test -v ./tests/...
+	RUN_CLI_TESTS=true go test -v ./tests/... -args -tests=$(TESTS)
 
 test: unit-test test-cli
 
