@@ -63,7 +63,12 @@ func (a *Actual) ReplaceActual(newArgs ast.Expr) {
 }
 
 func (a *Actual) ReplaceActualWithItsFirstArg() {
-	firstArgOfArg := a.Clone.Args[a.actualOffset].(*ast.CallExpr).Args[0]
+	callExpr, ok := a.Clone.Args[a.actualOffset].(*ast.CallExpr)
+	if !ok || len(callExpr.Args) == 0 {
+		return
+	}
+
+	firstArgOfArg := callExpr.Args[0]
 	a.ReplaceActual(firstArgOfArg)
 }
 
