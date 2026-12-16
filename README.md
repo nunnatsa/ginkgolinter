@@ -315,6 +315,19 @@ Expect(len(x)).To(BeNumeric("!=", 0)) // should be: Expect(x).ToNot(BeEmpty())
 Expect(len(x)).To(Equal(1)) // should be: Expect(x).To(HaveLen(1))
 Expect(len(x)).To(BeNumeric("==", 2)) // should be: Expect(x).To(HaveLen(2))
 Expect(len(x)).To(BeNumeric("!=", 3)) // should be: Expect(x).ToNot(HaveLen(3))
+
+Expect(len(x) == 0).To(Equal(true)) // ==> Expect(x).To(BeEmpty())
+Expect(len(x) == 0).To(BeTrue())    // ==> Expect(x).To(BeEmpty())
+Expect(len(x) == 0).To(BeFalse())   // ==> Expect(x).ToNot(BeEmpty())
+Expect(len(x) > 0).To(BeTrue())   // ==> Expect(x).ToNot(BeEmpty())
+Expect(len(x) >= 1).To(BeTrue())   // ==> Expect(x).ToNot(BeEmpty())
+```
+gomega version v1.45.0 introduced a change in the `HaveLen` matchers, allowing
+them to accept a nested matcher. The linter checks if this format is supported, and then
+the following patterns are also checked:
+```go
+Expect(len(x)).To(BeNumeric(">", 3)) // should be: Expect(x).To(HaveLen(BeNumeric(">", 3)))
+Expect(len(x)).To(BeNumeric("<", 5)) // should be: Expect(x).To(HaveLen(BeNumeric("<", 5)))
 ```
 
 It also supports the embedded `Not()` matcher; e.g.
@@ -341,8 +354,19 @@ There are several wrong patterns:
 Expect(cap(x)).To(Equal(0)) // should be: Expect(x).To(HaveCap(0))
 Expect(cap(x)).To(BeZero()) // should be: Expect(x).To(HaveCap(0))
 Expect(cap(x)).To(BeNumeric(">", 0)) // should be: Expect(x).ToNot(HaveCap(0))
+Expect(cap(x) > 0).To(BeTrue())  // should be: Expect(x).ToNot(HaveCap(0))
+Expect(cap(x) >= 1).To(BeTrue())  // should be: Expect(x).ToNot(HaveCap(0))
 Expect(cap(x)).To(BeNumeric("==", 2)) // should be: Expect(x).To(HaveCap(2))
 Expect(cap(x)).To(BeNumeric("!=", 3)) // should be: Expect(x).ToNot(HaveCap(3))
+```
+
+gomega version v1.45.0 introduced a change in the `HaveCap` matchers, allowing
+them to accept a nested matcher. The linter checks if this format is supported, and then
+the following patterns are also checked:
+
+```go
+Expect(cap(slice)).To(BeNumerically(">", 10)) // ==> Expect(slice).To(HaveCap(BeNumeric(">", 10)))
+Expect(cap(slice) < 20).To(BeTrue()) // ==> Expect(slice).To(HaveCap(BeNumeric("<", 20)))
 ```
 
 #### use the `HaveLen(0)` matcher.  [STYLE]
