@@ -17,4 +17,19 @@ var _ = Describe("", func() {
 		Expect(s2).Should(HaveLen(len(s))) // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\(s2\)\.Should\(HaveLen\(len\(s\)\)\). instead`
 		Expect(s).Should(HaveLen(4))       // want `ginkgo-linter: wrong length assertion\. Consider using .Expect\(s\)\.Should\(HaveLen\(4\)\). instead`
 	})
+
+	It("non equal comparisons", func() {
+		s := []int{1, 2, 3, 4}
+		Expect(s).ShouldNot(BeEmpty())                      // want `Expect\(s\)\.ShouldNot\(BeEmpty\(\)\)`
+		Expect(s).ShouldNot(BeEmpty())                      // want `Expect\(s\)\.ShouldNot\(BeEmpty\(\)\)`
+		Expect(s).ShouldNot(BeEmpty())                      // want `Expect\(s\)\.ShouldNot\(BeEmpty\(\)\)`
+		Expect(s).ShouldNot(BeEmpty())                      // want `Expect\(s\)\.ShouldNot\(BeEmpty\(\)\)`
+		Expect(s).ShouldNot(BeEmpty())                      // want `Expect\(s\)\.ShouldNot\(BeEmpty\(\)\)`
+		Expect(s).Should(HaveLen(BeNumerically(">=", 4)))   // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\(">=", 4\)\)\)`
+		Expect(s).Should(HaveLen(BeNumerically(">", 3)))    // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\(">", 3\)\)\)`
+		Expect(s).Should(HaveLen(BeNumerically("<", 5)))    // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\("<", 5\)\)\)`
+		Expect(s).ShouldNot(HaveLen(BeNumerically("<", 3))) // want `Expect\(s\)\.ShouldNot\(HaveLen\(BeNumerically\("<", 3\)\)\)`
+		Expect(s).ShouldNot(HaveLen(BeNumerically("<", 3))) // want `Expect\(s\)\.ShouldNot\(HaveLen\(BeNumerically\("<", 3\)\)\)`
+		Expect(s).Should(HaveLen(BeNumerically("<=", 4)))   // want `Expect\(s\)\.Should\(HaveLen\(BeNumerically\("<=", 4\)\)\)`
+	})
 })
