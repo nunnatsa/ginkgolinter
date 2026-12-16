@@ -43,10 +43,12 @@ var _ = Describe("check cap", func() {
 		Expect(cap(slice) < 11).To(BeFalse())     // want `Expect\(slice\)\.ToNot\(HaveCap\(BeNumerically\("<", 11\)\)\)`
 		Expect(cap(slice) <= 10).To(Equal(false)) // want `Expect\(slice\)\.ToNot\(HaveCap\(BeNumerically\("<=", 10\)\)\)`
 
+		Expect(cap(slice) > 0).To(BeTrue())  // want `ginkgo-linter: wrong cap assertion. Consider using .Expect\(slice\)\.ToNot\(HaveCap\(0\)\). instead`
+		Expect(cap(slice) >= 1).To(BeTrue()) // want `ginkgo-linter: wrong cap assertion. Consider using .Expect\(slice\)\.ToNot\(HaveCap\(0\)\). instead`
+
 		Expect(cap(slice)).To(BeNumerically(">", 10))  // want `Expect\(slice\).To\(HaveCap\(BeNumerically\(">", 10\)\)\)`
 		Expect(cap(slice)).To(BeNumerically(">=", 10)) // want `Expect\(slice\).To\(HaveCap\(BeNumerically\(">=", 10\)\)\)`
 		Expect(cap(slice)).To(BeNumerically("<", 10))  // want `Expect\(slice\).To\(HaveCap\(BeNumerically\("<", 10\)\)\)`
 		Expect(cap(slice)).To(BeNumerically("<=", 10)) // want `Expect\(slice\).To\(HaveCap\(BeNumerically\("<=", 10\)\)\)`
-
 	})
 })
