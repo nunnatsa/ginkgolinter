@@ -103,6 +103,15 @@ func (r *CapRule) fixComparison(gexp *expression.GomegaExpression) bool {
 	if op := actl.GetOp(); op == token.NEQ {
 		gexp.ReverseAssertionFuncLogic()
 	} else if op != token.EQL {
+		if actl.ArgType().Is(actual.GreaterThanZero) {
+			if !gexp.MatcherTypeIs(matcher.BoolValueFalse) {
+				gexp.ReverseAssertionFuncLogic()
+			}
+			gexp.SetMatcherCapZero()
+			gexp.ReplaceActual(actl.GetFuncArg())
+			return true
+		}
+
 		if !gexp.HaveLenAcceptsSubMatcher() {
 			return false
 		}

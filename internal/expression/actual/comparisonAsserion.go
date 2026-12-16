@@ -43,19 +43,7 @@ func newFuncComparisonPayload(origLeft, leftClone *ast.CallExpr, origRight, righ
 	case "len":
 		argType |= LenComparisonActualArgType
 
-		if val.IsValueNumeric() {
-			if val.IsValueZero() {
-				switch op {
-				case token.EQL:
-					argType |= EqualZero
-
-				case token.NEQ, token.GTR:
-					argType |= GreaterThanZero
-				}
-			} else if val.GetValue().String() == "1" && op == token.GEQ {
-				argType |= GreaterThanZero
-			}
-		}
+		argType |= handleZeroVal(val, op)
 
 		if !haveLenSubMatcher && !argType.Is(GreaterThanZero) && op != token.EQL && op != token.NEQ {
 			return nil, false
@@ -66,7 +54,7 @@ func newFuncComparisonPayload(origLeft, leftClone *ast.CallExpr, origRight, righ
 			return nil, false
 		}
 		argType |= CapComparisonActualArgType
-
+		argType |= handleZeroVal(val, op)
 	default:
 		return nil, false
 	}
@@ -78,6 +66,26 @@ func newFuncComparisonPayload(origLeft, leftClone *ast.CallExpr, origRight, righ
 		left:    left,
 		arg:     leftClone.Args[0],
 	}, true
+}
+
+func handleZeroVal(val value.Valuer, op token.Token) ArgType {
+	if !val.IsValueNumeric() {
+		return 0
+	}
+
+	if val.IsValueZero() {
+		switch op {
+		case token.EQL:
+			return EqualZero
+
+		case token.NEQ, token.GTR:
+			return GreaterThanZero
+		}
+	} else if val.GetValue().String() == "1" && op == token.GEQ {
+		return GreaterThanZero
+	}
+
+	return 0
 }
 
 func (f *FuncComparisonPayload) GetLeft() value.Valuer {
