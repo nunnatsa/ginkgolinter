@@ -65,8 +65,8 @@ func (r EqualDifferentTypesRule) checkEqualDifferentTypes(gexp *expression.Gomeg
 
 	case *matcher.MultipleMatchersMatcher:
 		foundIssue := false
-		for i := range specificMatcher.Len() {
-			if r.checkEqualDifferentTypes(gexp, specificMatcher.At(i), parentPointer, reportBuilder) {
+		for m := range specificMatcher.GetMatchers() {
+			if r.checkEqualDifferentTypes(gexp, m, parentPointer, reportBuilder) {
 				foundIssue = true
 			}
 		}

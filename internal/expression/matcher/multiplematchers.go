@@ -2,6 +2,8 @@ package matcher
 
 import (
 	"go/ast"
+	"iter"
+	"slices"
 
 	"golang.org/x/tools/go/analysis"
 
@@ -49,14 +51,6 @@ func newMultipleMatchersMatcher(matherType Type, orig, clone []ast.Expr, pass *a
 	}
 }
 
-func (m *MultipleMatchersMatcher) Len() int {
-	return len(m.matchers)
-}
-
-func (m *MultipleMatchersMatcher) At(i int) *Matcher {
-	if i >= len(m.matchers) {
-		panic("index out of range")
-	}
-
-	return m.matchers[i]
+func (m *MultipleMatchersMatcher) GetMatchers() iter.Seq[*Matcher] {
+	return slices.Values(m.matchers)
 }

@@ -1,8 +1,6 @@
 package rules
 
 import (
-	"go/ast"
-
 	"github.com/nunnatsa/ginkgolinter/config"
 	"github.com/nunnatsa/ginkgolinter/internal/expression"
 	"github.com/nunnatsa/ginkgolinter/internal/expression/actual"
@@ -48,8 +46,7 @@ func checkMatchError(gexp *expression.GomegaExpression, reportBuilder *reports.B
 
 	case *matcher.MultipleMatchersMatcher:
 		res := false
-		for i := range m.Len() {
-			nested := m.At(i)
+		for nested := range m.GetMatchers() {
 			if specific, ok := nested.GetMatcherInfo().(matcher.MatchErrorMatcher); ok {
 				if valid := checkMatchErrorMatcher(gexp, gexp.GetMatcher(), specific, reportBuilder); valid {
 					res = true
@@ -97,11 +94,6 @@ func checkMatchErrorMatcher(gexp *expression.GomegaExpression, mtchr *matcher.Ma
 	}
 
 	if mtchrInfo.NumArgs() > mtchrInfo.AllowedNumArgs() {
-		var newArgsSuggestion []ast.Expr
-		for i := 0; i < mtchrInfo.AllowedNumArgs(); i++ {
-			newArgsSuggestion = append(newArgsSuggestion, mtchr.Clone.Args[i])
-		}
-		mtchr.Clone.Args = newArgsSuggestion
 		reportBuilder.AddIssue(false, matchErrorRedundantArg)
 		return true
 	}
