@@ -35,4 +35,18 @@ var _ = Describe("check cap", func() {
 		Expect(slice).To(HaveCap(10)) // want `ginkgo-linter: wrong cap assertion. Consider using .Expect\(slice\)\.To\(HaveCap\(10\)\). instead`
 		Expect(slice).To(HaveCap(10)) // want `ginkgo-linter: wrong cap assertion. Consider using .Expect\(slice\)\.To\(HaveCap\(10\)\). instead`
 	})
+
+	It("should not allow non-equal comparison with cap", func() {
+		slice := make([]int, 0, 10)
+		Expect(slice).To(HaveCap(BeNumerically(">", 9)))      // want `Expect\(slice\)\.To\(HaveCap\(BeNumerically\(">", 9\)\)\)`
+		Expect(slice).To(HaveCap(BeNumerically(">=", 10)))    // want `Expect\(slice\)\.To\(HaveCap\(BeNumerically\(">=", 10\)\)\)`
+		Expect(slice).ToNot(HaveCap(BeNumerically("<", 11)))  // want `Expect\(slice\)\.ToNot\(HaveCap\(BeNumerically\("<", 11\)\)\)`
+		Expect(slice).ToNot(HaveCap(BeNumerically("<=", 10))) // want `Expect\(slice\)\.ToNot\(HaveCap\(BeNumerically\("<=", 10\)\)\)`
+
+		Expect(slice).To(HaveCap(BeNumerically(">", 10)))  // want `Expect\(slice\).To\(HaveCap\(BeNumerically\(">", 10\)\)\)`
+		Expect(slice).To(HaveCap(BeNumerically(">=", 10))) // want `Expect\(slice\).To\(HaveCap\(BeNumerically\(">=", 10\)\)\)`
+		Expect(slice).To(HaveCap(BeNumerically("<", 10)))  // want `Expect\(slice\).To\(HaveCap\(BeNumerically\("<", 10\)\)\)`
+		Expect(slice).To(HaveCap(BeNumerically("<=", 10))) // want `Expect\(slice\).To\(HaveCap\(BeNumerically\("<=", 10\)\)\)`
+
+	})
 })
