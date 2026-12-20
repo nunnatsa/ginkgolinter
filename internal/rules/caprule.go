@@ -54,6 +54,10 @@ func (r *CapRule) isApplied(gexp *expression.GomegaExpression, config config.Con
 			}
 			return gexp.HaveLenAcceptsSubMatcher()
 		}
+
+		if gexp.MatcherTypeIs(matcher.MultipleMatcherMatherType) {
+			return gexp.HaveLenAcceptsSubMatcher()
+		}
 	}
 
 	if gexp.ActualArgTypeIs(actual.CapComparisonActualArgType) && gexp.MatcherTypeIs(matcher.BeTrueMatcherType|matcher.BeFalseMatcherType|matcher.EqualBoolValueMatcherType) {
@@ -88,6 +92,9 @@ func (r *CapRule) fixEqual(gexp *expression.GomegaExpression) bool {
 		if !r.handleBeNumerically(gexp, mtchr) {
 			return false
 		}
+
+	case *matcher.MultipleMatchersMatcher:
+		gexp.SetMatcherWrapWithHaveCap()
 
 	default:
 		return false

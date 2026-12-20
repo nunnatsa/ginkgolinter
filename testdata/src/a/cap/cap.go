@@ -50,5 +50,9 @@ var _ = Describe("check cap", func() {
 		Expect(cap(slice)).To(BeNumerically(">=", 10)) // want `Expect\(slice\).To\(HaveCap\(BeNumerically\(">=", 10\)\)\)`
 		Expect(cap(slice)).To(BeNumerically("<", 10))  // want `Expect\(slice\).To\(HaveCap\(BeNumerically\("<", 10\)\)\)`
 		Expect(cap(slice)).To(BeNumerically("<=", 10)) // want `Expect\(slice\).To\(HaveCap\(BeNumerically\("<=", 10\)\)\)`
+
+		Expect(cap(slice)).To(And(BeNumerically(">", 3), BeNumerically("<=", 10))) // want `Expect\(slice\)\.To\(HaveCap\(And\(BeNumerically\(">", 3\), BeNumerically\("<=", 10\)\)\)\)`
+		Expect(cap(slice)).To(Or(BeNumerically("<", 3), BeNumerically(">", 9)))    // want `Expect\(slice\)\.To\(HaveCap\(Or\(BeNumerically\("<", 3\), BeNumerically\(">", 9\)\)\)\)`
+		Expect(cap(slice)).To(And(BeNumerically(">", 3), BeIdenticalTo(5)))        // want `Expect\(slice\)\.To\(HaveCap\(And\(BeNumerically\(">", 3\), BeIdenticalTo\(5\)\)\)\)`
 	})
 })
