@@ -330,6 +330,11 @@ Expect(len(x)).To(BeNumeric(">", 3)) // should be: Expect(x).To(HaveLen(BeNumeri
 Expect(len(x)).To(BeNumeric("<", 5)) // should be: Expect(x).To(HaveLen(BeNumeric("<", 5)))
 ```
 
+It also supports `And`/`Or` matchers, wrapping the whole compound matcher — e.g. to validate a range of lengths:
+```go
+Expect(len(x)).To(And(BeNumeric(">", 3), BeNumeric("<", 9))) // should be: Expect(x).To(HaveLen(And(BeNumeric(">", 3), BeNumeric("<", 9))))
+```
+
 It also supports the embedded `Not()` matcher; e.g.
 
 `Ω(len(x)).Should(Not(Equal(4)))` => `Ω(x).ShouldNot(HaveLen(4))`
@@ -367,6 +372,11 @@ the following patterns are also checked:
 ```go
 Expect(cap(slice)).To(BeNumerically(">", 10)) // ==> Expect(slice).To(HaveCap(BeNumeric(">", 10)))
 Expect(cap(slice) < 20).To(BeTrue()) // ==> Expect(slice).To(HaveCap(BeNumeric("<", 20)))
+```
+
+It also supports `And`/`Or` matchers, wrapping the whole compound matcher — e.g. to validate a range of values:
+```go
+Expect(cap(slice)).To(And(BeNumerically(">", 3), BeNumerically("<", 20))) // ==> Expect(slice).To(HaveCap(And(BeNumerically(">", 3), BeNumerically("<", 20))))
 ```
 
 #### use the `HaveLen(0)` matcher.  [STYLE]
