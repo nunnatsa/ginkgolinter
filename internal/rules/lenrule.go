@@ -67,6 +67,10 @@ func (r *LenRule) isApplied(gexp *expression.GomegaExpression, config config.Con
 			}
 			return gexp.HaveLenAcceptsSubMatcher()
 		}
+
+		if gexp.MatcherTypeIs(matcher.MultipleMatcherMatherType) {
+			return gexp.HaveLenAcceptsSubMatcher()
+		}
 	}
 
 	if gexp.ActualArgTypeIs(actual.LenComparisonActualArgType) && gexp.MatcherTypeIs(matcher.BeTrueMatcherType|matcher.BeFalseMatcherType|matcher.EqualBoolValueMatcherType) {
@@ -112,6 +116,8 @@ func (r *LenRule) fixEqual(gexp *expression.GomegaExpression) bool {
 		} else {
 			return false
 		}
+	} else if gexp.MatcherTypeIs(matcher.MultipleMatcherMatherType) {
+		gexp.SetMatcherWrapWithHaveLen()
 	} else {
 		return false
 	}

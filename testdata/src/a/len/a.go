@@ -32,13 +32,15 @@ var _ = Describe("test data for the ginkgo-linter", func() {
 			It("should replace with HaveLen", func() {
 				arr := []int{1, 2, 3, 4, 5, 6, 7, 8}
 
-				Expect(len(arr)).To(BeNumerically(">", 7))  // want `wrong length assertion. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\(">", 7\)\)\). instead`
-				Expect(len(arr)).To(BeNumerically(">=", 8)) // want `wrong length assertion. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\(">=", 8\)\)\). instead`
-				Expect(len(arr)).To(BeNumerically("<", 9))  // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\("<", 9\)\)\). instead`
-				Expect(len(arr)).To(BeNumerically("<=", 9)) // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\("<=", 9\)\)\). instead`
-				Expect(len(arr)).To(And(BeNumerically(">", 7), BeNumerically("<=", 9)))
-				Expect(len(arr)).To(Or(BeNumerically("<", 9), BeNumerically(">", 10)))
-				Expect(len(arr)).To(And(BeNumerically(">", 0), BeNumerically("<", 9)))
+				Expect(len(arr)).To(BeNumerically(">", 7))                                                               // want `wrong length assertion. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\(">", 7\)\)\). instead`
+				Expect(len(arr)).To(BeNumerically(">=", 8))                                                              // want `wrong length assertion. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\(">=", 8\)\)\). instead`
+				Expect(len(arr)).To(BeNumerically("<", 9))                                                               // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\("<", 9\)\)\). instead`
+				Expect(len(arr)).To(BeNumerically("<=", 9))                                                              // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(BeNumerically\("<=", 9\)\)\). instead`
+				Expect(len(arr)).To(And(BeNumerically(">", 7), BeNumerically("<=", 9)))                                  // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(And\(BeNumerically\(">", 7\), BeNumerically\("<=", 9\)\)\)\). instead`
+				Expect(len(arr)).To(Or(BeNumerically("<", 9), BeNumerically(">", 10)))                                   // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(Or\(BeNumerically\("<", 9\), BeNumerically\(">", 10\)\)\)\). instead`
+				Expect(len(arr)).To(And(BeNumerically(">", 0), BeNumerically("<", 9)))                                   // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(And\(BeNumerically\(">", 0\), BeNumerically\("<", 9\)\)\)\). instead`
+				Expect(len(arr)).To(Or(BeZero(), And(BeNumerically(">=", 10), BeNumerically("<=", 20), Not(Equal(15))))) // want `wrong length assertion\. Consider using .Expect\(arr\)\.To\(HaveLen\(Or\(BeZero\(\), And\(BeNumerically\(">=", 10\), BeNumerically\("<=", 20\), Not\(Equal\(15\)\)\)\)\)\). instead`
+				Expect(len("abcd")).To(And(BeNumerically(">", 0), BeIdenticalTo(5)))                                     // want `wrong length assertion\. Consider using .Expect\("abcd"\)\.To\(HaveLen\(And\(BeNumerically\(">", 0\), BeIdenticalTo\(5\)\)\)\). instead`
 			})
 
 			It("should suggest HaveLen", func() {
