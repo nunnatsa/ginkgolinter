@@ -93,6 +93,9 @@ var _ = Describe("check async intervals", func() {
 		Eventually(func() bool { return true }, "1000µs", "1µs").Should(BeTrue())     // want `multiple issues: only use time\.Duration.* only use time.Duration.* time\.Millisecond, time\.Microsecond`
 		Eventually(func() bool { return true }, "1000ns", "1ns").Should(BeTrue())     // want `multiple issues: only use time\.Duration.* only use time.Duration.* time\.Microsecond, time\.Nanosecond`
 		Eventually(func() bool { return true }, "6h5m4s3ns2µs1ms").Should(BeTrue())   // want `only use time.Duration.* time\.Hour\*6\+time\.Minute\*5\+time\.Second\*4\+time\.Millisecond\+time\.Microsecond\*2\+time\.Nanosecond\*3`
+		Eventually(func() bool { return true }, "2s", "0s").Should(BeTrue())          // want `multiple issues: only use time\.Duration.* only use time.Duration.* time\.Second\*2, time\.Second\*0`
+		Eventually(func() bool { return true }, "0", "0ms").Should(BeTrue())          // want `multiple issues: only use time\.Duration.* only use time.Duration.* time\.Second\*0, time\.Second\*0`
+		Eventually(func() bool { return true }, "-5s", "-300ms").Should(BeTrue())     // want `multiple issues: only use time\.Duration.* only use time.Duration.* time\.Second\*-5, time\.Nanosecond\*-300000000`
 	})
 
 	It("non-duration values + context", func() {
