@@ -209,6 +209,14 @@ func (r StringDurationValue) GetDurationExpr() ast.Expr {
 }
 
 func durationToExpr(duration time.Duration, timePkg string) ast.Expr {
+	// the units below are only added for positive amounts
+	if duration <= 0 {
+		if duration%time.Second == 0 {
+			return getDurationExpression("Second", timePkg, duration/time.Second)
+		}
+		return getDurationExpression("Nanosecond", timePkg, duration)
+	}
+
 	var durationExpr ast.Expr
 
 	if duration >= time.Hour {
